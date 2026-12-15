@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fbanh-mi\u002F[id]","\u002Fbook-gift\u002F[id]","\u002Fclear-your-head\u002F[id]","\u002Fcountdown-calendar\u002F[id]","\u002Ffoil-studio\u002F[id]","\u002Ffortune-cookies\u002F[id]","\u002Fpeel-off-card\u002F[id]","\u002Fwish-candies\u002F[id]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

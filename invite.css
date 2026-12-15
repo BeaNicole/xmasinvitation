@@ -1,0 +1,39 @@
+:root{--inv-gold:#AD9757;--inv-red:#B5402F}
+html.inv-wait #__next,html.inv-wait .fb{visibility:hidden}
+/* Intro: white page, gif autoplays, then the page fades away slowly to reveal the card */
+.inv-ov{position:fixed;inset:0;z-index:100;background:#fff;overflow:hidden;display:grid;place-items:center;cursor:pointer;
+  transition:opacity 2.4s ease,visibility 0s linear 2.4s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.inv-ov.out{opacity:0;visibility:hidden;pointer-events:none}
+.inv-gif{position:absolute;left:50%;top:50%;width:112vmin;height:112vmin;max-width:none;transform:translate(-50%,-50%);pointer-events:none;opacity:0}
+/* Card entrance after the intro */
+html.inv-wait .fb-card{opacity:0}
+.fb-card{opacity:1;transition:transform 1.1s cubic-bezier(.65,0,.25,1),opacity 1.8s ease .3s}
+/* No-WebGL fallback: CSS 3D card, invitation embedded on the inside right page */
+html.fb-on .fc{display:none!important}
+.fb{position:fixed;inset:0;z-index:30;background:#fff;display:none;overflow:hidden;--w:min(40vw,48vh);--h:calc(var(--w)*1.4);--cs:1.3}
+html.fb-on .fb{display:block}
+@media (max-aspect-ratio:1/1){.fb{--cs:1.6}}
+.fb-card{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);perspective:1800px;transform:scale(var(--cs));cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fb-card.open{transform:translateX(calc(var(--w)/2)) scale(1)}
+.fb-right,.fb-cover,.fb-face{position:absolute;inset:0}
+.fb-right{background:#ede3e0;border-radius:2px 8px 8px 2px;box-shadow:0 18px 40px -16px rgba(60,35,10,.45);overflow:hidden}
+.fb-right::after,.fb-back::after{content:"";position:absolute;top:0;bottom:0;width:14%;pointer-events:none}
+.fb-right::after{left:0;background:linear-gradient(90deg,rgba(60,35,10,.16),transparent)}
+.fb-back::after{right:0;background:linear-gradient(270deg,rgba(60,35,10,.16),transparent)}
+.fb-poster{position:absolute;inset:2%;width:96%;height:96%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+.fb-cover{transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+.fb-card.open .fb-cover{transform:rotateY(-179deg)}
+.fb-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 8px 8px 2px;overflow:hidden}
+.fb-face img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.fb-back{transform:rotateY(180deg);background:#ede3e0;border-radius:8px 2px 2px 8px;box-shadow:0 18px 40px -16px rgba(60,35,10,.35)}
+.fb-hint{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));text-align:center;margin:0;font:12px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(17,17,20,.45);transition:opacity .5s}
+.fb.is-open .fb-hint{opacity:0}
+
+/* Glow for the flat card: sun, lantern flame, fireflies (the WebGL card does this natively) */
+.fb-g{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;transform:translate(-50%,-50%)}
+.fb-sun{left:67.7%;top:39%;width:62%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,220,160,.95) 0,rgba(255,198,122,.5) 18%,rgba(255,176,96,.16) 45%,rgba(255,170,90,0) 70%);animation:fb-breathe 4.2s ease-in-out infinite}
+@keyframes fb-breathe{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}}
+.fb-lamp{left:23.7%;top:64.4%;width:36%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,226,170,.95) 0,rgba(255,176,86,.5) 16%,rgba(255,150,70,.14) 46%,rgba(255,150,70,0) 70%);animation:fb-flick 2.3s linear infinite}
+@keyframes fb-flick{0%{opacity:.8}9%{opacity:1}22%{opacity:.58}38%{opacity:.95}52%{opacity:.68}67%{opacity:1}81%{opacity:.62}100%{opacity:.8}}
+.fb-fly{width:1.7%;aspect-ratio:1;background:radial-gradient(circle,#fff0b8 0,rgba(255,208,100,.65) 40%,rgba(255,200,90,0) 72%);opacity:0;animation:fb-fly var(--d) ease-in-out var(--s) infinite}
+@keyframes fb-fly{0%,100%{opacity:0;transform:translate(-50%,-50%)}25%{opacity:1}55%{opacity:.4;transform:translate(calc(-50% + var(--w)*var(--x)),calc(-50% + var(--w)*var(--y)))}80%{opacity:1}}
